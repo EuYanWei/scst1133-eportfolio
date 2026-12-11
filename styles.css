@@ -87,6 +87,15 @@ img {
   display: block;
 }
 
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--bg-alt);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  color: var(--accent-hover);
+}
+
 /* ==========================================================================
    LAYOUT CONTAINERS
    ========================================================================== */
@@ -161,7 +170,7 @@ img {
 
 .nav-links {
   display: flex;
-  gap: 24px;
+  gap: 22px;
 }
 
 .nav-links a {
@@ -207,10 +216,35 @@ img {
 }
 
 /* ==========================================================================
-   HERO BANNER
+   HERO BANNER, FC LOGO SLOT & PROFILE AVATAR
    ========================================================================== */
 .hero {
-  padding: 88px 0 80px;
+  padding: 72px 0 80px;
+}
+
+.hero-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+/* White pill preserves official UTM FC logo colours & proportions in both light and dark modes */
+.fc-logo-slot {
+  display: inline-flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 6px 12px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.fc-logo-img {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
 }
 
 .eyebrow {
@@ -218,7 +252,6 @@ img {
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--accent);
-  margin-bottom: 12px;
 }
 
 .hero-main-row {
@@ -247,6 +280,13 @@ img {
   margin-bottom: 32px;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
 .profile-avatar {
   flex-shrink: 0;
   width: 230px;
@@ -257,13 +297,6 @@ img {
   border: 4px solid var(--surface-card);
   box-shadow: 0 0 0 2px var(--accent), 0 12px 28px rgba(15, 23, 42, 0.12);
   background-color: var(--surface-card);
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
 }
 
 .btn {
@@ -299,25 +332,12 @@ img {
   color: var(--accent);
 }
 
-.btn-ghost {
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-}
-
-.btn-ghost:hover {
-  color: var(--accent);
-}
-
 .btn-block {
   width: 100%;
 }
 
-
-
-
 /* ==========================================================================
-   4-BLOCK COURSEWORK GRID & POSTER PREVIEW CARDS
+   SHARED CARD SYSTEM
    ========================================================================== */
 .card {
   background-color: var(--surface-card);
@@ -327,6 +347,46 @@ img {
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
+/* ==========================================================================
+   SECTION 2: LEARNING JOURNEY
+   ========================================================================== */
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.journey-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.journey-step {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.journey-card h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.journey-card p {
+  font-size: 0.925rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   SECTION 3: 4-BLOCK COURSEWORK GRID & POSTER PREVIEW CARDS
+   ========================================================================== */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -345,7 +405,6 @@ img {
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
 }
 
-/* Crops and shows the top section of your poster cleanly */
 .poster-preview {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -406,7 +465,7 @@ img {
 }
 
 /* ==========================================================================
-   TECHNICAL STACK MATRIX
+   SECTION 4: TECHNICAL STACK MATRIX
    ========================================================================== */
 .skills-grid {
   display: grid;
@@ -441,22 +500,78 @@ img {
 }
 
 /* ==========================================================================
-   ABOUT & FOOTER
+   SECTION 5: COURSE LEARNING SUMMARY
    ========================================================================== */
-.prose {
-  max-width: var(--prose-max);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  color: var(--text-secondary);
-  font-size: 1.025rem;
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 24px;
 }
 
-.prose strong {
+.summary-card {
+  padding: 26px;
+}
+
+.summary-card h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.summary-card p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.summary-card strong {
   color: var(--text-primary);
   font-weight: 600;
 }
 
+/* ==========================================================================
+   SECTION 6: SOURCES & AI ACKNOWLEDGEMENTS
+   ========================================================================== */
+.ack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.ack-card {
+  padding: 26px;
+}
+
+.ack-card h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.ack-card p {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.ack-list {
+  list-style: disc;
+  padding-left: 20px;
+  color: var(--text-secondary);
+  font-size: 0.925rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ack-list strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
 .site-footer {
   border-top: 1px solid var(--border-subtle);
   padding: 32px 0;
@@ -593,21 +708,57 @@ img {
   border: 0;
 }
 
+.reflection-card {
+  border-left: 4px solid var(--accent);
+}
+
+.reflection-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.reflection-header h2 {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.clo-pill {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--accent-tint);
+  color: var(--accent-hover);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.reflection-block + .reflection-block {
+  margin-top: 20px;
+}
+
+.reflection-block h3 {
+  font-size: 1.025rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+}
+
+.reflection-block p {
+  margin-bottom: 0;
+  line-height: 1.68;
+}
+
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 768px) {
-  .hero-layout {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-    gap: 28px;
-  }
-
-  .profile-avatar {
-    width: 150px;
-    height: 150px;
-  }
-
   .hero-main-row {
     flex-direction: column-reverse;
     align-items: flex-start;
@@ -618,6 +769,14 @@ img {
     width: 140px;
     height: 140px;
   }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-card {
+    padding: 22px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -625,25 +784,19 @@ img {
     --section-py: 64px;
   }
 
+  .nav-right {
+    gap: 10px;
+  }
+
   .nav-links {
-    gap: 14px;
+    gap: 12px;
   }
 
   .nav-links a {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
   }
 
   .hero {
-    padding: 64px 0;
-  }
-
-  .profile-avatar {
-    width: 68px;
-    height: 68px;
-  }
-
-  .eyebrow,
-  .hero h1 {
-    padding-right: 84px;
+    padding: 56px 0 64px;
   }
 }

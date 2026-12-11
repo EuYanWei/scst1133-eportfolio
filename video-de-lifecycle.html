@@ -44,6 +44,7 @@
 
     <section class="detail-section">
       <div class="container detail-stack">
+        <!-- VIDEO EMBED -->
         <article class="card content-card">
           <h2>Presentation Video</h2>
           <p>Replace the <code>src</code> URL below with your YouTube embed link (<code>https://www.youtube.com/embed/YOUR_VIDEO_ID</code>) or Google Drive preview link:</p>
@@ -57,15 +58,52 @@
           </div>
         </article>
 
+        <!-- LIFECYCLE STAGES -->
         <article class="card content-card">
           <h2>Lifecycle Stages Covered</h2>
           <ul>
             <li><strong>Generation:</strong> Operational databases, application logs, IoT sensors, and external APIs producing raw records.</li>
-            <li><strong>Storage:</strong> Cloud object storage, data lakes, and relational warehouses supporting the lifecycle.</li>
+            <li><strong>Storage:</strong> Cloud object storage, data lakes, and relational warehouses supporting every stage of the lifecycle.</li>
             <li><strong>Ingestion:</strong> Batch and streaming pipelines extracting data reliably from source systems.</li>
             <li><strong>Transformation:</strong> Cleaning, normalizing, and modeling raw data into analytics-ready schemas.</li>
             <li><strong>Serving:</strong> Delivering trusted datasets to BI dashboards, data science models, and downstream applications.</li>
           </ul>
+        </article>
+
+        <!-- REFLECTION & CLO ALIGNMENT -->
+        <article class="card content-card reflection-card">
+          <div class="reflection-header">
+            <h2>Reflection &amp; CLO Alignment</h2>
+            <span class="clo-pill">CLO2 &bull; Constructing the Data Engineering Lifecycle</span>
+          </div>
+
+          <div class="reflection-block">
+            <h3>Learning &amp; Personal Contribution</h3>
+            <p>
+              Creating this explainer video required breaking down the end-to-end Data Engineering Lifecycle into clear visual sequences and concise narration. My contribution included scripting the transitions between lifecycle stages, mapping representative technologies to each stage, and ensuring that cross-cutting undercurrents—such as security, data management, and orchestration—were clearly highlighted rather than treated as afterthoughts.
+            </p>
+          </div>
+
+          <div class="reflection-block">
+            <h3>Key Challenge &amp; Production Decision</h3>
+            <p>
+              A major challenge was explaining technical distinctions—such as batch versus streaming ingestion and data lakes versus data warehouses—within a short video runtime without overwhelming viewers with jargon. We solved this by anchoring the explanation around a concrete, continuous data journey so each stage naturally motivated the next transformation step.
+            </p>
+          </div>
+
+          <div class="reflection-block">
+            <h3>Concept &amp; CLO2 Alignment</h3>
+            <p>
+              This artifact directly fulfills <strong>CLO2</strong> by demonstrating how a complete data engineering lifecycle is constructed using standard industry technologies and architectural patterns. Mapping source generation through storage, ingestion, transformation, and serving solidified my understanding of how raw operational records become reliable, analytics-ready assets.
+            </p>
+          </div>
+
+          <div class="reflection-block">
+            <h3>Future Improvement</h3>
+            <p>
+              If I were to produce a follow-up version of this video, I would include a live hands-on screen recording demonstrating a small end-to-end pipeline—ingesting raw JSON records with Python, transforming them into a relational SQL table, and querying the served output—to pair conceptual diagrams with working code.
+            </p>
+          </div>
         </article>
       </div>
     </section>

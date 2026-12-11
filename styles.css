@@ -751,6 +751,28 @@ code {
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
+@media (max-width: 860px) {
+  .fc-logo-img {
+    height: 36px;
+  }
+
+  .brand-group {
+    gap: 10px;
+  }
+
+  .nav-right {
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+  }
+}
+
 @media (max-width: 768px) {
   .hero-main-row {
     flex-direction: column-reverse;

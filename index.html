@@ -10,6 +10,14 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -17,14 +25,37 @@
   <header class="site-header">
     <div class="container nav-container">
       <a href="#top" class="brand-logo">EYW<span class="accent-dot">.</span></a>
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-links">
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#coursework">Coursework</a></li>
-          <li><a href="#about">About</a></li>
-        </ul>
-      </nav>
+      <div class="nav-right">
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#coursework">Coursework</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </nav>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to dark mode"
+          title="Toggle light/dark theme"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -32,124 +63,119 @@
     <!-- SECTION 1: HERO BANNER -->
     <section class="hero section">
       <div class="container">
-        <p class="eyebrow">Bachelor of Computer Science (Data Engineering) &bull; UTM</p>
+        <p class="eyebrow">SCST1133 Data Engineering Ecosystem &bull; UTM</p>
         <h1>Eu Yan Wei</h1>
         <p class="hero-subtitle">
-          Data Engineering undergraduate building reproducible extraction pipelines,
-          structured relational schemas, and clean backend workflows.
+          First-year Bachelor of Computer Science (Data Engineering) undergraduate at Universiti Teknologi Malaysia,
+          showcasing design thinking prototypes, industry insights, and data lifecycle coursework.
         </p>
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#coursework" class="btn btn-primary">Explore Coursework</a>
           <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Profile</a>
           <a href="mailto:euyanwei@gmail.com" class="btn btn-ghost">euyanwei@gmail.com</a>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: FEATURED DATA PROJECTS -->
-    <section id="projects" class="section section-alt">
+    <!-- SECTION 2: SCST1133 COURSEWORK SHOWCASE (4 BLOCKS) -->
+    <section id="coursework" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <h2>Featured Data Projects</h2>
-          <p class="section-lead">End-to-end ingestion scripts, schema design, and structured programming work.</p>
+          <h2>SCST1133 Coursework &amp; Projects</h2>
+          <p class="section-lead">
+            Completed assessments for Data Engineering Ecosystem—click any block to view the full poster, report, news write-up, or video.
+          </p>
         </div>
 
         <div class="project-grid">
-          <!-- Project Card 1 -->
+          <!-- BLOCK 1: PROJECT (25%) -->
           <article class="card project-card">
-            <div class="diagram-banner" aria-label="SteamPipeline Architecture Diagram">
-              <svg viewBox="0 0 600 180" role="img" aria-labelledby="diag-1-title">
-                <title id="diag-1-title">Steam Web API to Python Extraction Pipeline</title>
-                <rect x="24" y="55" width="140" height="70" rx="8" class="node-box" />
-                <text x="94" y="86" class="node-title">Steam Web API</text>
-                <text x="94" y="106" class="node-sub">REST JSON Endpoint</text>
-
-                <line x1="164" y1="90" x2="222" y2="90" class="flow-line" />
-                <polygon points="222,85 232,90 222,95" class="flow-arrow" />
-
-                <rect x="232" y="55" width="146" height="70" rx="8" class="node-box node-accent" />
-                <text x="305" y="86" class="node-title">steam_extract.py</text>
-                <text x="305" y="106" class="node-sub">Python &bull; requests</text>
-
-                <line x1="378" y1="90" x2="436" y2="90" class="flow-line" />
-                <polygon points="436,85 446,90 436,95" class="flow-arrow" />
-
-                <rect x="446" y="55" width="130" height="70" rx="8" class="node-box" />
-                <text x="511" y="86" class="node-title">Parsed Dataset</text>
-                <text x="511" y="106" class="node-sub">Normalized Metadata</text>
-              </svg>
+            <div class="poster-preview">
+              <img
+                src="images/poster-design-thinking.png"
+                alt="Design Thinking and Figma Project Poster Preview"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 360%22><rect width=%22600%22 height=%22360%22 fill=%22%230F172A%22/><text x=%22300%22 y=%22170%22 fill=%22%2338BDF8%22 font-family=%22monospace%22 font-size=%2218%22 text-anchor=%22middle%22>images/poster-design-thinking.png</text><text x=%22300%22 y=%22200%22 fill=%22%2394A3B8%22 font-family=%22sans-serif%22 font-size=%2214%22 text-anchor=%22middle%22>Drop your project poster image here</text></svg>';"
+              />
             </div>
-
             <div class="card-body">
-              <h3>Steam Library Extraction Pipeline</h3>
-              <p class="problem-line">
-                <strong>Problem &amp; Dataset:</strong> Automated retrieval and inspection of personal library
-                playtime and ownership records (90+ titles) from the Steam Web API.
+              <div class="card-header-row">
+                <span class="assessment-tag">Project &bull; 25%</span>
+              </div>
+              <h3>Design Thinking &amp; Figma Prototype</h3>
+              <p class="card-desc">
+                End-to-end user-centered solution applying the five Design Thinking stages, interactive Figma wireframing, peer evaluation, and live presentation.
               </p>
-              <ul class="architecture-list">
-                <li>Authenticated HTTP GET requests using Python's <code>requests</code> library with environment-isolated API credentials.</li>
-                <li>Parsed nested JSON payloads to extract app IDs, title strings, and cumulative playtime metrics.</li>
-                <li>Structured modular script architecture inside <code>SteamPipeline</code> for downstream storage integration.</li>
-              </ul>
               <div class="card-footer">
-                <div class="tag-group">
-                  <span class="tag">Python 3</span>
-                  <span class="tag">REST API</span>
-                  <span class="tag">JSON</span>
-                  <span class="tag">Git</span>
-                </div>
-                <div class="card-links">
-                  <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
-                </div>
+                <a href="project-design-thinking.html" class="btn btn-primary btn-block">View Project &rarr;</a>
               </div>
             </div>
           </article>
 
-          <!-- Project Card 2 -->
+          <!-- BLOCK 2: ASSIGNMENT 1 (15%) -->
           <article class="card project-card">
-            <div class="diagram-banner" aria-label="Sales Analytics Array Engine Diagram">
-              <svg viewBox="0 0 600 180" role="img" aria-labelledby="diag-2-title">
-                <title id="diag-2-title">C++ Parallel Array Sales Aggregation Flow</title>
-                <rect x="24" y="55" width="140" height="70" rx="8" class="node-box" />
-                <text x="94" y="86" class="node-title">Transaction Input</text>
-                <text x="94" y="106" class="node-sub">ID, Price &amp; Qty</text>
-
-                <line x1="164" y1="90" x2="222" y2="90" class="flow-line" />
-                <polygon points="222,85 232,90 222,95" class="flow-arrow" />
-
-                <rect x="232" y="55" width="146" height="70" rx="8" class="node-box node-accent" />
-                <text x="305" y="86" class="node-title">C++ Batch Engine</text>
-                <text x="305" y="106" class="node-sub">Index Tracking</text>
-
-                <line x1="378" y1="90" x2="436" y2="90" class="flow-line" />
-                <polygon points="436,85 446,90 436,95" class="flow-arrow" />
-
-                <rect x="446" y="55" width="130" height="70" rx="8" class="node-box" />
-                <text x="511" y="86" class="node-title">Revenue Summary</text>
-                <text x="511" y="106" class="node-sub">Min / Max &amp; Total</text>
-              </svg>
+            <div class="poster-preview">
+              <img
+                src="images/poster-industry-talks.png"
+                alt="Assignment 1 Industry Talks Poster Preview"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 360%22><rect width=%22600%22 height=%22360%22 fill=%22%230F172A%22/><text x=%22300%22 y=%22170%22 fill=%22%2338BDF8%22 font-family=%22monospace%22 font-size=%2218%22 text-anchor=%22middle%22>images/poster-industry-talks.png</text><text x=%22300%22 y=%22200%22 fill=%22%2394A3B8%22 font-family=%22sans-serif%22 font-size=%2214%22 text-anchor=%22middle%22>Drop your Industry Talks poster here</text></svg>';"
+              />
             </div>
-
             <div class="card-body">
-              <h3>Structured Sales Revenue Analyzer</h3>
-              <p class="problem-line">
-                <strong>Problem &amp; Dataset:</strong> Deterministic batch calculation of item-level revenue,
-                cumulative totals, and extreme-value detection across inventory records.
+              <div class="card-header-row">
+                <span class="assessment-tag">Assignment 1 &bull; 15%</span>
+              </div>
+              <h3>Industry Talks &times; 3 — Report, Poster &amp; News</h3>
+              <p class="card-desc">
+                Synthesis of three industry speaker sessions covering enterprise data roles, real-world architecture challenges, technical poster design, and news reporting.
               </p>
-              <ul class="architecture-list">
-                <li>Synchronized parallel arrays mapping item identifiers to unit pricing, volume sold, and computed revenue.</li>
-                <li>Implemented single-pass index tracking to isolate highest- and lowest-performing SKUs in $O(n)$ time.</li>
-                <li>Enforced strict variable initialization and boundary validation for reliable console reporting.</li>
-              </ul>
               <div class="card-footer">
-                <div class="tag-group">
-                  <span class="tag">C++</span>
-                  <span class="tag">Algorithms</span>
-                  <span class="tag">Data Structures</span>
-                </div>
-                <div class="card-links">
-                  <a href="https://github.com/" target="_blank" rel="noopener noreferrer">Source Code &rarr;</a>
-                </div>
+                <a href="assignment-1-industry-talks.html" class="btn btn-primary btn-block">View Assignment &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BLOCK 3: ASSIGNMENT 2 (5%) -->
+          <article class="card project-card">
+            <div class="poster-preview">
+              <img
+                src="images/poster-industry-visit.png"
+                alt="Assignment 2 Industry Visit Visual Preview"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 360%22><rect width=%22600%22 height=%22360%22 fill=%22%230F172A%22/><text x=%22300%22 y=%22170%22 fill=%22%2338BDF8%22 font-family=%22monospace%22 font-size=%2218%22 text-anchor=%22middle%22>images/poster-industry-visit.png</text><text x=%22300%22 y=%22200%22 fill=%22%2394A3B8%22 font-family=%22sans-serif%22 font-size=%2214%22 text-anchor=%22middle%22>Drop your Industry Visit photo or banner here</text></svg>';"
+              />
+            </div>
+            <div class="card-body">
+              <div class="card-header-row">
+                <span class="assessment-tag">Assignment 2 &bull; 5%</span>
+              </div>
+              <h3>Industry Visit &times; 1 — News</h3>
+              <p class="card-desc">
+                Field observation and editorial news feature documenting operational data workflows, infrastructure practices, and industry takeaways from our site visit.
+              </p>
+              <div class="card-footer">
+                <a href="assignment-2-industry-visit.html" class="btn btn-primary btn-block">View Assignment &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- BLOCK 4: VIDEO (8%) -->
+          <article class="card project-card">
+            <div class="poster-preview">
+              <img
+                src="images/poster-de-lifecycle.png"
+                alt="Data Engineering Lifecycle Video Thumbnail Preview"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 360%22><rect width=%22600%22 height=%22360%22 fill=%22%230F172A%22/><text x=%22300%22 y=%22170%22 fill=%22%2338BDF8%22 font-family=%22monospace%22 font-size=%2218%22 text-anchor=%22middle%22>images/poster-de-lifecycle.png</text><text x=%22300%22 y=%22200%22 fill=%22%2394A3B8%22 font-family=%22sans-serif%22 font-size=%2214%22 text-anchor=%22middle%22>Drop your Video thumbnail or poster here</text></svg>';"
+              />
+            </div>
+            <div class="card-body">
+              <div class="card-header-row">
+                <span class="assessment-tag">Video &bull; 8%</span>
+              </div>
+              <h3>Data Engineering Lifecycle</h3>
+              <p class="card-desc">
+                Visual explainer breaking down the core stages of the data engineering lifecycle—generation, storage, ingestion, transformation, and serving.
+              </p>
+              <div class="card-footer">
+                <a href="video-de-lifecycle.html" class="btn btn-primary btn-block">View Assignment &rarr;</a>
               </div>
             </div>
           </article>
@@ -162,7 +188,7 @@
       <div class="container">
         <div class="section-header">
           <h2>Technical Stack Matrix</h2>
-          <p class="section-lead">Core languages, data formats, and development tools organized by workflow layer.</p>
+          <p class="section-lead">Core languages and development tools organized by workflow layer.</p>
         </div>
 
         <div class="skills-grid">
@@ -174,28 +200,17 @@
               <li>SQL</li>
               <li>JavaScript</li>
               <li>HTML5 / CSS3</li>
-              <li>PowerShell</li>
-            </ul>
-          </div>
-
-          <div class="card skill-group">
-            <h3>Data &amp; Storage</h3>
-            <ul class="skill-pills">
-              <li>Relational Modeling</li>
-              <li>REST API Ingestion</li>
-              <li>JSON &amp; CSV Parsing</li>
-              <li>Data Validation</li>
-              <li>ETL Fundamentals</li>
             </ul>
           </div>
 
           <div class="card skill-group">
             <h3>Workflow &amp; Environment</h3>
             <ul class="skill-pills">
-              <li>Git &amp; GitHub</li>
+              <li>Git</li>
+              <li>GitHub &amp; GitHub Desktop</li>
+              <li>GitHub Pages</li>
               <li>VS Code</li>
-              <li>Windows CLI</li>
-              <li>Cloud Foundations (AWS / Azure)</li>
+              <li>REST APIs &amp; JSON</li>
               <li>Technical Documentation</li>
             </ul>
           </div>
@@ -203,50 +218,8 @@
       </div>
     </section>
 
-    <!-- SECTION 4: ACADEMIC & COURSEWORK HUB -->
-    <section id="coursework" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <h2>Academic &amp; Coursework Hub</h2>
-          <p class="section-lead">Semester 1 reflections, lab milestones, and core curriculum takeaways at UTM.</p>
-        </div>
-
-        <div class="coursework-grid">
-          <article class="card course-card">
-            <span class="course-code">SCST1133</span>
-            <h3>Data Engineering Ecosystem</h3>
-            <p>
-              Explored the end-to-end lifecycle of modern data platforms—from ingestion and storage
-              architectures to governance, industry roles, and real-world pipeline reliability.
-            </p>
-            <a href="#projects" class="inline-link">View Related Pipeline Work &rarr;</a>
-          </article>
-
-          <article class="card course-card">
-            <span class="course-code">SCSE1013</span>
-            <h3>Fundamental Programming Concept</h3>
-            <p>
-              Built strong procedural problem-solving discipline in C++, focusing on control flow,
-              modular functions, array indexing, and memory-safe computation.
-            </p>
-            <a href="#projects" class="inline-link">View C++ Implementation &rarr;</a>
-          </article>
-
-          <article class="card course-card">
-            <span class="course-code">SCSS1013</span>
-            <h3>Discrete Structure</h3>
-            <p>
-              Applied formal logic, set theory, relations, and graph fundamentals that underpin
-              relational database querying and algorithmic efficiency.
-            </p>
-            <span class="course-meta">Semester 1 &bull; Faculty of Computing</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: ABOUT & CAREER DIRECTION -->
-    <section id="about" class="section">
+    <!-- SECTION 4: ABOUT & CAREER DIRECTION -->
+    <section id="about" class="section section-alt">
       <div class="container">
         <div class="about-wrapper">
           <div class="section-header">
@@ -259,13 +232,12 @@
               Physical Science program.
             </p>
             <p>
-              My technical focus lies in backend engineering, automated data ingestion, and scalable storage systems.
-              I enjoy turning raw, semi-structured API feeds and operational records into clean, reliable datasets ready
-              for downstream analytics and machine learning workloads.
+              Through <strong>SCST1133 (Data Engineering Ecosystem)</strong>, I am building foundational experience in
+              systems thinking, collaborative prototyping with Figma, industry analysis, and end-to-end data lifecycle design.
             </p>
             <p>
-              Long term, I am working toward a backend and data infrastructure engineering role building high-throughput
-              data pipelines and distributed cloud architectures.
+              Long term, I am working toward a backend and data engineering career focused on reliable data pipelines
+              and scalable computing systems.
             </p>
           </div>
         </div>
@@ -273,7 +245,7 @@
     </section>
   </main>
 
-  <!-- SECTION 6: FOOTER & CONTACT -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-container">
       <p>&copy; 2026 Eu Yan Wei &bull; UTM Data Engineering</p>
@@ -284,5 +256,27 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+
+      function updateButtonLabel(theme) {
+        const nextMode = theme === 'dark' ? 'light' : 'dark';
+        toggleBtn.setAttribute('aria-label', `Switch to ${nextMode} mode`);
+      }
+
+      updateButtonLabel(root.getAttribute('data-theme') || 'light');
+
+      toggleBtn.addEventListener('click', function () {
+        const current = root.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        updateButtonLabel(next);
+      });
+    })();
+  </script>
 </body>
 </html>

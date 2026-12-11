@@ -221,6 +221,17 @@ img {
   margin-bottom: 12px;
 }
 
+.hero-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.hero-text-col {
+  flex: 1;
+}
+
 .hero h1 {
   font-size: clamp(2.25rem, 4.5vw, 3rem);
   font-weight: 700;
@@ -232,8 +243,20 @@ img {
 .hero-subtitle {
   font-size: 1.125rem;
   color: var(--text-secondary);
-  max-width: var(--prose-max);
+  max-width: 650px;
   margin-bottom: 32px;
+}
+
+.profile-avatar {
+  flex-shrink: 0;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  border: 4px solid var(--surface-card);
+  box-shadow: 0 0 0 2px var(--accent), 0 12px 28px rgba(15, 23, 42, 0.12);
+  background-color: var(--surface-card);
 }
 
 .hero-actions {
@@ -289,23 +312,7 @@ img {
   width: 100%;
 }
 
-.hero-container {
-  position: relative;
-}
 
-.profile-avatar {
-  position: absolute;
-  top: 0;
-  right: 24px;
-  width: 92px;
-  height: 92px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  border: 3px solid var(--surface-card);
-  box-shadow: 0 0 0 2px var(--accent), 0 6px 16px rgba(15, 23, 42, 0.1);
-  background-color: var(--surface-card);
-}
 
 
 /* ==========================================================================
@@ -599,6 +606,17 @@ img {
     width: 150px;
     height: 150px;
   }
+
+  .hero-main-row {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .profile-avatar {
+    width: 140px;
+    height: 140px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -619,8 +637,8 @@ img {
   }
 
   .profile-avatar {
-    width: 100px;
-    height: 100px;
+    width: 68px;
+    height: 68px;
   }
 
   .eyebrow,

@@ -148,14 +148,15 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
+  gap: 16px;
+  height: 74px;
 }
 
-.brand-logo {
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 1.125rem;
-  letter-spacing: -0.03em;
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
 .accent-dot {
@@ -165,23 +166,62 @@ code {
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
+}
+
+.fc-logo-slot {
+  display: inline-flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 5px 10px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s ease;
+}
+
+.fc-logo-slot:hover {
+  border-color: var(--accent);
+}
+
+.fc-logo-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 28px;
+  background-color: var(--border-strong);
+}
+
+.brand-logo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
 }
 
 .nav-links {
   display: flex;
-  gap: 22px;
+  gap: 18px;
 }
 
 .nav-links a {
-  font-size: 0.9375rem;
+  font-size: 0.925rem;
   font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
   transition: color 0.15s ease;
 }
 
 .nav-links a:hover {
   color: var(--accent);
+}
+
+.hero-eyebrow {
+  margin-bottom: 12px;
 }
 
 .theme-toggle {
@@ -706,53 +746,6 @@ code {
   width: 100%;
   height: 100%;
   border: 0;
-}
-
-.reflection-card {
-  border-left: 4px solid var(--accent);
-}
-
-.reflection-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 12px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.reflection-header h2 {
-  margin-bottom: 0;
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.clo-pill {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  background-color: var(--accent-tint);
-  color: var(--accent-hover);
-  padding: 5px 12px;
-  border-radius: 999px;
-}
-
-.reflection-block + .reflection-block {
-  margin-top: 20px;
-}
-
-.reflection-block h3 {
-  font-size: 1.025rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0 0 6px;
-}
-
-.reflection-block p {
-  margin-bottom: 0;
-  line-height: 1.68;
 }
 
 /* ==========================================================================

@@ -1,1 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 2: Industry Visit × 1 — News | Eu Yan Wei</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">EYW<span class="accent-dot">.</span></a>
+      <div class="nav-right">
+        <a href="index.html#coursework" class="nav-links" style="font-size:0.9375rem;font-weight:500;">&larr; All Coursework</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
+  <main>
+    <section class="detail-hero">
+      <div class="container">
+        <a href="index.html#coursework" class="back-link">&larr; Back to Coursework</a>
+        <div><span class="assessment-tag">SCST1133 &bull; Assignment 2 (5%)</span></div>
+        <h1>Industry Visit &times; 1 — News</h1>
+        <p class="detail-meta">
+          Editorial news coverage and key operational insights gathered during our SCST1133 industry visit.
+        </p>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <div class="container detail-stack">
+        <article class="card content-card">
+          <h2>Visit Highlight Banner / Photo</h2>
+          <div class="full-poster-frame">
+            <img src="images/poster-industry-visit.png" alt="Industry Visit Visual" />
+          </div>
+        </article>
+
+        <article class="card content-card">
+          <h2>News Article</h2>
+          <h3>[Insert Your News Headline Here]</h3>
+          <p>
+            Paste your full Assignment 2 news article here—covering the host organization, date of visit, enterprise systems observed, and lessons learned about real-world data engineering workflows.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <p>&copy; 2026 Eu Yan Wei &bull; SCST1133 Data Engineering Ecosystem</p>
+      <a href="index.html" style="color:var(--accent);font-weight:600;">Return Home</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  </script>
+</body>
+</html>

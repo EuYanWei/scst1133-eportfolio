@@ -22,10 +22,22 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- STICKY NAVIGATION -->
+<!-- STICKY NAVIGATION -->
   <header class="site-header">
     <div class="container nav-container">
-      <a href="#top" class="brand-logo">EYW<span class="accent-dot">.</span></a>
+      <div class="brand-group">
+        <a href="#top" class="fc-logo-slot" title="Faculty of Computing, Universiti Teknologi Malaysia">
+          <img
+            src="images/utm-fc-logo.png"
+            alt="UTM Faculty of Computing Official Logo"
+            class="fc-logo-img"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 220 48%22><rect width=%22220%22 height=%2248%22 rx=%226%22 fill=%22%23FFFFFF%22/><text x=%22110%22 y=%2222%22 fill=%22%23800000%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2212%22 text-anchor=%22middle%22>UTM FACULTY OF COMPUTING</text><text x=%22110%22 y=%2237%22 fill=%22%23475569%22 font-family=%22monospace%22 font-size=%229.5%22 text-anchor=%22middle%22>images/utm-fc-logo.png</text></svg>';"
+          />
+        </a>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <a href="#top" class="brand-logo">EYW<span class="accent-dot">.</span></a>
+      </div>
+
       <div class="nav-right">
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
@@ -63,20 +75,10 @@
   </header>
 
   <main id="top">
-    <!-- SECTION 1: HERO BANNER & FACULTY OF COMPUTING LOGO -->
+    <!-- SECTION 1: HERO BANNER -->
     <section class="hero section">
       <div class="container">
-        <div class="hero-top-meta">
-          <div class="fc-logo-slot" title="Faculty of Computing, Universiti Teknologi Malaysia">
-            <img
-              src="images/utm-fc-logo.jpg"
-              alt="UTM Faculty of Computing Official Logo"
-              class="fc-logo-img"
-              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 220 44%22><rect width=%22220%22 height=%2244%22 rx=%226%22 fill=%22%23FFFFFF%22 stroke=%22%23CBD5E1%22/><text x=%22110%22 y=%2220%22 fill=%22%23800000%22 font-family=%22sans-serif%22 font-weight=%22700%22 font-size=%2211%22 text-anchor=%22middle%22>UTM FACULTY OF COMPUTING</text><text x=%22110%22 y=%2234%22 fill=%22%23475569%22 font-family=%22monospace%22 font-size=%229%22 text-anchor=%22middle%22>images/utm-fc-logo.png</text></svg>';"
-            />
-          </div>
-          <p class="eyebrow">SCST1133 Data Engineering Ecosystem &bull; UTM</p>
-        </div>
+        <p class="eyebrow hero-eyebrow">SCST1133 Data Engineering Ecosystem &bull; UTM</p>
 
         <div class="hero-main-row">
           <div class="hero-text-col">

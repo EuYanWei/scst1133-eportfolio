@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- STICKY NAVIGATION -->
   <header class="site-header">
     <div class="container nav-container">
       <div class="brand-group">
@@ -41,18 +42,22 @@
     <section class="detail-hero">
       <div class="container">
         <a href="index.html#coursework" class="back-link">&larr; Back to Coursework</a>
-        <div><span class="assessment-tag">SCST1133 &bull; Video</span></div>
+        <div class="badge-row">
+          <span class="assessment-tag">SCST1133 &bull; Video</span>
+          <span class="clo-pill">Role: Storage &amp; Ingestion + Video Editing</span>
+        </div>
         <h1>Data Engineering Lifecycle</h1>
         <p class="detail-meta">
-          Video presentation explaining how raw data moves from source generation through storage, ingestion, transformation, and downstream serving.
+          Collaborative explainer video breaking down the end-to-end Data Engineering Lifecycle—with my personal focus on <strong>Data Storage</strong>, <strong>Data Ingestion</strong>, and <strong>full video editing &amp; post-production</strong>.
         </p>
       </div>
     </section>
 
     <section class="detail-section">
       <div class="container detail-stack">
+        <!-- 1. VIDEO EMBED -->
         <article class="card content-card">
-          <h2>Presentation Video</h2>
+          <h2>1. Presentation Video</h2>
           <div class="video-frame">
             <iframe
               src="https://www.youtube.com/embed/fWKT8xxxreQ"
@@ -68,48 +73,53 @@
           </p>
         </article>
 
+        <!-- 2. LIFECYCLE STAGES & MY ROLE -->
         <article class="card content-card">
-          <h2>Lifecycle Stages Covered</h2>
+          <h2>2. Lifecycle Stages &amp; My Contribution</h2>
+          <p>
+            Our team structured the explainer around the five core stages of the Data Engineering Lifecycle. Alongside editing and assembling the full video, I researched, scripted, and presented the <strong>Storage</strong> and <strong>Ingestion</strong> segments:
+          </p>
           <ul>
-            <li><strong>Generation:</strong> Operational databases, application logs, IoT sensors, and external APIs producing raw records.</li>
-            <li><strong>Storage:</strong> Cloud object storage, data lakes, and relational warehouses supporting every stage of the lifecycle.</li>
-            <li><strong>Ingestion:</strong> Batch and streaming pipelines extracting data reliably from source systems.</li>
-            <li><strong>Transformation:</strong> Cleaning, normalizing, and modeling raw data into analytics-ready schemas.</li>
-            <li><strong>Serving:</strong> Delivering trusted datasets to BI dashboards, data science models, and downstream applications.</li>
+            <li><strong>Generation (Team):</strong> Operational databases, application logs, IoT sensors, and external APIs producing raw source records.</li>
+            <li><strong>Storage (My Section):</strong> Explored how foundational storage layers—including cloud object storage, data lakes, and relational data warehouses—support reliability, scalability, and access across every stage of the lifecycle.</li>
+            <li><strong>Ingestion (My Section):</strong> Covered how raw data is extracted and moved from source systems into storage via batch and streaming pipelines, addressing schema handling, throughput, and reliability considerations.</li>
+            <li><strong>Transformation (Team):</strong> Cleaning, normalizing, and modeling raw data into analytics-ready schemas.</li>
+            <li><strong>Serving (Team):</strong> Delivering trusted datasets to BI dashboards, machine learning workflows, and downstream applications.</li>
           </ul>
         </article>
 
+        <!-- 3. REFLECTION & CLO2 ALIGNMENT -->
         <article class="card content-card reflection-card">
           <div class="reflection-header">
-            <h2>Reflection &amp; CLO Alignment</h2>
+            <h2>3. Reflection &amp; CLO2 Alignment</h2>
             <span class="clo-pill">CLO2 &bull; Constructing the Data Engineering Lifecycle</span>
           </div>
 
           <div class="reflection-block">
             <h3>Learning &amp; Personal Contribution</h3>
             <p>
-              Creating this explainer video required breaking down the end-to-end Data Engineering Lifecycle into clear visual sequences and concise narration. My contribution included scripting the transitions between lifecycle stages, mapping representative technologies to each stage, and ensuring that cross-cutting undercurrents—such as security, data management, and orchestration—were clearly highlighted rather than treated as afterthoughts.
+              For this assignment, I was responsible for two key areas: presenting the <strong>Data Storage</strong> and <strong>Data Ingestion</strong> stages of the lifecycle, and handling the <strong>complete video editing</strong> for our group. Deep-diving into storage and ingestion taught me that storage is not merely a single step—it underpins the entire lifecycle, while ingestion methods (such as batch versus streaming pipelines) directly shape downstream transformation complexity. Editing all team segments together also gave me a holistic view of how every stage connects into one continuous workflow.
             </p>
           </div>
 
           <div class="reflection-block">
             <h3>Key Challenge &amp; Production Decision</h3>
             <p>
-              A major challenge was explaining technical distinctions—such as batch versus streaming ingestion and data lakes versus data warehouses—within a short video runtime without overwhelming viewers with jargon. We solved this by anchoring the explanation around a concrete, continuous data journey so each stage naturally motivated the next transformation step.
+              I faced two main challenges during production: explaining technical differences—such as data lakes versus data warehouses and batch versus streaming ingestion—concisely without overwhelming viewers, and merging separately recorded clips from teammates that differed in pacing, slide layout, and audio volume. To solve this during editing, I standardized section title cards, balanced voiceover audio levels across every clip, and inserted clear visual stage markers so viewers could easily follow the transition from generation through serving.
             </p>
           </div>
 
           <div class="reflection-block">
             <h3>Concept &amp; CLO2 Alignment</h3>
             <p>
-              This artifact directly fulfills <strong>CLO2</strong> by demonstrating how a complete data engineering lifecycle is constructed using standard industry technologies and architectural patterns. Mapping source generation through storage, ingestion, transformation, and serving solidified my understanding of how raw operational records become reliable, analytics-ready assets.
+              This artifact directly addresses <strong>CLO2</strong> by demonstrating how a complete data engineering lifecycle is constructed using standard architectural patterns and technologies. Focusing specifically on <strong>Storage</strong> and <strong>Ingestion</strong> reinforced how reliable data movement and durable storage architectures form the backbone that enables downstream transformation and analytics serving to succeed.
             </p>
           </div>
 
           <div class="reflection-block">
             <h3>Future Improvement</h3>
             <p>
-              If I were to produce a follow-up version of this video, I would include a live hands-on screen recording demonstrating a small end-to-end pipeline—ingesting raw JSON records with Python, transforming them into a relational SQL table, and querying the served output—to pair conceptual diagrams with working code.
+              If I were to produce a similar technical video in the future, I would establish a shared slide template and audio-recording checklist with my teammates before filming to streamline post-production, and include a brief live code walkthrough demonstrating a Python script ingesting raw API records into structured storage.
             </p>
           </div>
         </article>
